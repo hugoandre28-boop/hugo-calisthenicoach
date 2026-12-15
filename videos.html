@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Vidéos | Hugo, coach en calisthénie</title>
+  <meta name="description" content="Les derniers niveaux de Hugo, coach en calisthénie, en vidéo.">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="nav">
+    <a href="index.html" class="logo">HUGO<span>.</span>COACH</a>
+    <nav>
+      <a href="index.html">Accueil</a>
+      <a href="videos.html">Vidéos</a>
+      <a href="index.html#tarif">Tarif</a>
+      <a href="index.html#contact">Contact</a>
+    </nav>
+    <a href="index.html#tarif" class="btn btn-small">Je me lance</a>
+  </header>
+
+  <main class="section page-top">
+    <p class="eyebrow">Recent level</p>
+    <h1 class="page-title">Mes <em>performances</em></h1>
+    <p class="section-intro">Ce que tu peux atteindre avec du travail et un bon suivi.</p>
+
+    <div id="galerie" class="gallery"></div>
+
+    <div class="center">
+      <a href="index.html#tarif" class="btn">Je veux progresser aussi</a>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <p>© 2026 Hugo, coach en calisthénie</p>
+    <nav>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">CGV</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="cgv.html#retractation">Se rétracter du contrat</a>
+      <span data-portal-wrap><a href="#" data-portal>Gérer mon abonnement</a></span>
+    </nav>
+  </footer>
+
+  <script src="config.js"></script>
+  <script src="videos/liste.js"></script>
+  <script>
+    // Une carte par vidéo ; chaque vidéo ne joue que quand elle est visible
+    const galerie = document.getElementById("galerie");
+    const lecteur = new IntersectionObserver((entries) => {
+      entries.forEach((e) => e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause());
+    }, { threshold: 0.4 });
+
+    VIDEOS.forEach((v) => {
+      const carte = document.createElement("div");
+      carte.className = "gallery-item reveal";
+      const video = document.createElement("video");
+      Object.assign(video, { src: v.src, poster: v.poster, muted: true, loop: true, playsInline: true, preload: "metadata" });
+      carte.appendChild(video);
+      galerie.appendChild(carte);
+      lecteur.observe(video);
+    });
+  </script>
+  <script src="site.js"></script>
+</body>
+</html>

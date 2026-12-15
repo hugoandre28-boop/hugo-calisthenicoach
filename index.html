@@ -3,140 +3,164 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Hugo Calisthenicoach | Coaching calisthenics à distance</title>
-  <meta name="description" content="Coaching calisthenics à distance, du débutant au confirmé. Programme sur mesure chaque semaine et retour vidéo personnalisé. 50 € par semaine.">
+  <title>Hugo, coach en calisthénie | Coaching à distance</title>
+  <meta name="description" content="Hugo, coach en calisthénie. Coaching à distance du débutant au confirmé : programme sur mesure chaque semaine et retour vidéo sur chaque séance. 50 € par semaine.">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
   <header class="nav">
-    <a href="#accueil" class="logo">HUGO<span>_</span>CALISTHENICOACH</a>
+    <a href="index.html" class="logo">HUGO<span>.</span>COACH</a>
     <nav>
-      <a href="#methode">Méthode</a>
-      <a href="#tarifs">Tarifs</a>
-      <a href="#contact" class="btn btn-small">Me contacter</a>
+      <a href="index.html">Accueil</a>
+      <a href="videos.html">Vidéos</a>
+      <a href="index.html#tarif">Tarif</a>
+      <a href="index.html#contact">Contact</a>
     </nav>
+    <a href="index.html#tarif" class="btn btn-small">Je me lance</a>
   </header>
 
-  <!-- ACCUEIL -->
-  <section id="accueil" class="hero">
-    <div class="hero-text">
-    <p class="eyebrow">Coaching calisthenics · du débutant au confirmé</p>
-    <h1>L'art suprême de la <em>maîtrise du corps</em>.</h1>
-    <p class="lead">Ton poids de corps est ta seule machine. Je t'apprends à la dompter, une semaine après l'autre, avec un programme fait pour toi et un retour sur chacune de tes séances.</p>
-    <div class="actions">
-      <a href="#contact" class="btn">Commencer mon coaching</a>
-      <a href="#methode" class="btn btn-ghost">Comment ça marche</a>
-    </div>
-    </div>
-
-    <div class="hero-video">
-      <video id="levels" src="videos/level-1.mp4" poster="videos/level-1.jpg" autoplay muted playsinline preload="auto"></video>
-      <span class="video-tag">Recent level</span>
-    </div>
-  </section>
-
-  <script>
-    // Enchaîne les vidéos "Recent level" en boucle
-    const clips = ["videos/level-1.mp4", "videos/level-2.mp4"];
-    const video = document.getElementById("levels");
-    let current = 0;
-    video.addEventListener("ended", () => {
-      current = (current + 1) % clips.length;
-      video.src = clips[current];
-      video.play();
-    });
-  </script>
-
-  <!-- A PROPOS -->
-  <section id="apropos" class="section section-alt">
-    <h2>Qui je suis</h2>
-    <p class="section-intro">Hugo, coach calisthenics. Juste un mec qui fait de son mieux, chaque jour, et qui t'aide à faire pareil. Suis mes entraînements et mes niveaux sur Instagram : <a class="link" href="https://www.instagram.com/hugo_sawe.me/" target="_blank" rel="noopener">@hugo_sawe.me</a>.</p>
-  </section>
-
-  <!-- METHODE -->
-  <section id="methode" class="section">
-    <h2>Ma méthode</h2>
-    <p class="section-intro">Un suivi à distance, mais jamais seul. Chaque jour, tu sais quoi faire et comment le faire mieux.</p>
-
-    <div class="steps">
-      <div class="step">
-        <span class="num">01</span>
-        <h3>Le dimanche, ton programme</h3>
-        <p>Je construis ton programme sur mesure pour toute la semaine à venir, selon ton niveau, tes objectifs et ce que j'ai vu de toi la semaine passée.</p>
+  <main>
+    <!-- ACCUEIL -->
+    <section id="accueil" class="hero">
+      <div class="hero-text">
+        <h1 class="title">
+          <span class="title-big">Hugo</span>
+          <span class="title-script">coach en calisthénie</span>
+        </h1>
+        <p class="tagline">L'art suprême de la maîtrise du corps.</p>
+        <ul class="pills">
+          <li>Coaching 100 % à distance</li>
+          <li>Programme sur mesure chaque dimanche</li>
+          <li>Retour vidéo sur chaque séance</li>
+          <li class="pill-price">50 € / semaine</li>
+        </ul>
+        <div class="actions">
+          <a href="#tarif" class="btn">Commencer mon coaching</a>
+          <a href="videos.html" class="btn btn-ghost">Voir mes vidéos</a>
+        </div>
       </div>
-      <div class="step">
-        <span class="num">02</span>
-        <h3>Le soir, tes vidéos</h3>
-        <p>Après ton entraînement, tu m'envoies les vidéos de tes exercices.</p>
-      </div>
-      <div class="step">
-        <span class="num">03</span>
-        <h3>Le lendemain, mon retour</h3>
-        <p>Je te réponds avant ta séance du soir : analyse critique, corrections techniques et conseils adaptés à toi.</p>
-      </div>
-    </div>
 
-    <h3 class="sub">Je t'accompagne pour</h3>
-    <div class="goals">
-      <div class="goal">
-        <h4>Progresser</h4>
-        <p>Débloquer tes premières tractions, le muscle-up, les figures, et passer un cap.</p>
+      <div class="hero-video">
+        <video id="hero-video" autoplay muted playsinline preload="auto"></video>
+        <span class="video-tag">Recent level</span>
       </div>
-      <div class="goal">
-        <h4>Préparer une compétition</h4>
-        <p>Une préparation structurée pour arriver le jour J au meilleur de ta forme.</p>
+    </section>
+
+    <!-- A PROPOS -->
+    <section id="apropos" class="section section-alt reveal">
+      <h2>Qui je suis</h2>
+      <p class="section-intro">Hugo, coach en calisthénie. Juste un mec qui fait de son mieux, chaque jour, et qui t'aide à faire pareil. Du débutant au confirmé, je t'accompagne pour progresser à ton rythme. Suis mes entraînements sur Instagram : <a class="link" href="https://www.instagram.com/hugo_sawe.me/" target="_blank" rel="noopener">@hugo_sawe.me</a>.</p>
+    </section>
+
+    <!-- METHODE -->
+    <section id="methode" class="section">
+      <h2 class="reveal">Comment ça marche</h2>
+      <p class="section-intro reveal">Un suivi à distance, mais jamais seul. Chaque jour, tu sais quoi faire et comment le faire mieux.</p>
+
+      <div class="steps">
+        <div class="card reveal">
+          <span class="num">01</span>
+          <h3>Le dimanche, ton programme</h3>
+          <p>Je construis ton programme sur mesure pour toute la semaine à venir, selon ton niveau, tes objectifs et ce que j'ai vu de toi la semaine passée.</p>
+        </div>
+        <div class="card reveal">
+          <span class="num">02</span>
+          <h3>Le soir, tes vidéos</h3>
+          <p>Après ton entraînement, tu m'envoies les vidéos de tes exercices.</p>
+        </div>
+        <div class="card reveal">
+          <span class="num">03</span>
+          <h3>Le lendemain, mon retour</h3>
+          <p>Je te réponds avant ta séance du soir : analyse critique, corrections techniques et conseils adaptés à toi.</p>
+        </div>
       </div>
-      <div class="goal">
-        <h4>Faire une diète</h4>
-        <p>Un plan alimentaire qui va avec ton entraînement, pour sécher ou prendre en muscle.</p>
+
+      <h3 class="sub reveal">Je t'accompagne pour</h3>
+      <div class="steps">
+        <div class="card reveal">
+          <h4>Progresser</h4>
+          <p>Débloquer tes premières tractions, le muscle-up, les figures, et passer un cap.</p>
+        </div>
+        <div class="card reveal">
+          <h4>Préparer une compétition</h4>
+          <p>Une préparation structurée pour arriver le jour J au meilleur de ta forme.</p>
+        </div>
+        <div class="card reveal">
+          <h4>Ton alimentation</h4>
+          <p>Des conseils alimentaires adaptés à ton entraînement, pour sécher ou prendre en muscle.</p>
+          <p class="note">Conseils pour sportifs en bonne santé. Ils ne remplacent pas l'avis d'un médecin ou d'un diététicien.</p>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- TARIFS -->
-  <section id="tarifs" class="section section-alt">
-    <h2>Tarif</h2>
-    <div class="price-card">
-      <p class="price-name">Coaching complet</p>
-      <p class="price"><strong>50 €</strong> / semaine</p>
-      <ul>
-        <li>Programme sur mesure envoyé chaque dimanche</li>
-        <li>Retour vidéo personnalisé sur chaque séance</li>
-        <li>Réponse avant ta séance du lendemain</li>
-        <li>Progression, préparation compétition ou diète</li>
-        <li>Du débutant au confirmé</li>
-      </ul>
-      <a href="#contact" class="btn">Je me lance</a>
-    </div>
-  </section>
+    <!-- TARIF -->
+    <section id="tarif" class="section section-alt">
+      <h2 class="reveal">Tarif</h2>
+      <div class="price-card reveal">
+        <p class="price-name">Coaching complet</p>
+        <p class="price"><strong>50 €</strong> TTC / semaine</p>
+        <ul>
+          <li>Programme sur mesure envoyé chaque dimanche</li>
+          <li>Retour vidéo personnalisé sur chaque séance</li>
+          <li>Réponse avant ta séance du lendemain</li>
+          <li>Progression, compétition ou alimentation</li>
+          <li>Sans engagement, résiliable à tout moment</li>
+        </ul>
+        <a href="#contact" class="btn btn-full" data-pay>Je me lance</a>
+        <p class="legal-hint">Paiement sécurisé par Stripe. En t'inscrivant, tu acceptes les <a href="cgv.html">conditions générales de vente</a>.</p>
+      </div>
+    </section>
 
-  <!-- CONTACT -->
-  <section id="contact" class="section">
-    <h2>Contact</h2>
-    <p class="section-intro">Écris-moi ton niveau et ton objectif, je te réponds rapidement.</p>
+    <!-- CONTACT -->
+    <section id="contact" class="section">
+      <h2 class="reveal">Contact</h2>
+      <p class="section-intro reveal">Écris-moi ton niveau et ton objectif, je te réponds rapidement.</p>
 
-    <div class="contacts">
-      <a class="contact" href="https://www.instagram.com/hugo_sawe.me/" target="_blank" rel="noopener">
-        <span class="label">Instagram</span>
-        <span class="value">@hugo_sawe.me</span>
-      </a>
-      <a class="contact" href="mailto:hugoandre28@yahoo.com">
-        <span class="label">Email</span>
-        <span class="value">hugoandre28@yahoo.com</span>
-      </a>
-      <a class="contact" href="https://wa.me/33634154892" target="_blank" rel="noopener">
-        <span class="label">WhatsApp</span>
-        <span class="value">06 34 15 48 92</span>
-      </a>
-    </div>
+      <div class="steps">
+        <a class="card contact reveal" href="https://www.instagram.com/hugo_sawe.me/" target="_blank" rel="noopener">
+          <span class="label">Instagram</span>
+          <span class="value">@hugo_sawe.me</span>
+        </a>
+        <a class="card contact reveal" href="mailto:hugoandre28@yahoo.com">
+          <span class="label">Email</span>
+          <span class="value">hugoandre28@yahoo.com</span>
+        </a>
+        <a class="card contact reveal" href="https://wa.me/33634154892" target="_blank" rel="noopener">
+          <span class="label">WhatsApp</span>
+          <span class="value">06 34 15 48 92</span>
+        </a>
+      </div>
 
-    <p class="zone">Coaching à distance partout en France. Basé près de Paris, Orléans, Tours, Nantes, Le Mans et Chartres.</p>
-  </section>
+      <p class="zone reveal">Coaching à distance partout en France. Basé près de Paris, Orléans, Tours, Nantes, Le Mans et Chartres.</p>
+    </section>
+  </main>
 
   <footer class="footer">
-    <p>© 2026 Hugo Calisthenicoach</p>
+    <p>© 2026 Hugo, coach en calisthénie</p>
+    <nav>
+      <a href="mentions-legales.html">Mentions légales</a>
+      <a href="cgv.html">CGV</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="cgv.html#retractation">Se rétracter du contrat</a>
+      <span data-portal-wrap><a href="#" data-portal>Gérer mon abonnement</a></span>
+    </nav>
   </footer>
 
+  <script src="config.js"></script>
+  <script src="videos/liste.js"></script>
+  <script src="site.js"></script>
+  <script>
+    // Vidéos "Recent level" en boucle en haut de l'accueil
+    const hero = document.getElementById("hero-video");
+    let i = 0;
+    function jouer() {
+      hero.src = VIDEOS[i].src;
+      hero.poster = VIDEOS[i].poster;
+      hero.play().catch(() => {});
+    }
+    hero.addEventListener("ended", () => { i = (i + 1) % VIDEOS.length; jouer(); });
+    if (VIDEOS.length) jouer();
+  </script>
 </body>
 </html>
