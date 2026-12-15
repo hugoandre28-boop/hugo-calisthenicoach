@@ -9,3 +9,9 @@ const STRIPE_LINK = "https://buy.stripe.com/test_5kQ28rafBfP44s3gDz6EU00";
 // Lien du portail client Stripe, pour que l'élève résilie seul son abonnement.
 // Exemple : "https://billing.stripe.com/p/login/xxxxxxxx". Laisser vide sinon.
 const STRIPE_PORTAL = "";
+
+// Base de données Supabase qui reçoit les demandes de réservation.
+// Laisser vide tant qu'elle n'existe pas : la demande part alors par email.
+// La clé "publishable" est faite pour être publique : elle ne permet que d'ajouter une demande.
+const SUPABASE_URL = "";
+const SUPABASE_KEY = "";

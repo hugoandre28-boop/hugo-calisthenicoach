@@ -132,8 +132,8 @@
             <li>Lieu et horaire convenus ensemble</li>
             <li>Sans abonnement, à la séance</li>
           </ul>
-          <a href="#contact" class="btn btn-full btn-ghost">Réserver une séance</a>
-          <p class="legal-hint">Réservation par message. En réservant, tu acceptes les <a href="cgv.html">conditions générales de vente</a>.</p>
+          <a href="#contact" class="btn btn-full btn-ghost" data-reserver>Réserver une séance</a>
+          <p class="legal-hint">Choisis ta date, ton heure et ton lieu. En réservant, tu acceptes les <a href="cgv.html">conditions générales de vente</a>.</p>
         </div>
       </div>
     </section>
@@ -174,7 +174,77 @@
     </nav>
   </footer>
 
+  <!-- FENÊTRE DE RÉSERVATION -->
+  <dialog id="resa" class="resa" aria-labelledby="resa-titre">
+    <button type="button" class="resa-fermer" data-fermer aria-label="Fermer">×</button>
+
+    <div class="resa-etape" data-etape="1">
+      <p class="eyebrow">Séance en présentiel · 1 h 30 · 50 €</p>
+      <h2 id="resa-titre" class="resa-titre" tabindex="-1" autofocus>Choisis ta séance</h2>
+
+      <div class="cal">
+        <div class="cal-tete">
+          <button type="button" class="cal-prec" aria-label="Mois précédent">‹</button>
+          <span class="cal-mois"></span>
+          <button type="button" class="cal-suiv" aria-label="Mois suivant">›</button>
+        </div>
+        <div class="cal-semaine"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+        <div class="cal-jours"></div>
+      </div>
+
+      <p class="resa-label">Heure</p>
+      <div class="resa-heures puces"></div>
+
+      <p class="resa-label">Lieu</p>
+      <div class="resa-lieux puces"></div>
+      <input id="resa-precision" class="resa-champ" type="text" maxlength="120" placeholder="Précise si tu veux : parc, salle, quartier…">
+
+      <button type="button" class="btn btn-full resa-suivant">Continuer</button>
+    </div>
+
+    <div class="resa-etape" data-etape="2" hidden>
+      <p class="eyebrow">Ta demande</p>
+      <h2 class="resa-titre">Presque fini</h2>
+      <p class="resa-recap"></p>
+      <div class="resa-info">
+        Je vérifie la date, l'heure et le lieu, puis je te préviens <strong>par email ou par téléphone</strong> pour te dire si je valide ou non ta séance.
+      </div>
+
+      <form id="resa-form">
+        <label class="resa-label" for="resa-prenom">Ton prénom</label>
+        <input id="resa-prenom" class="resa-champ" type="text" required maxlength="60" autocomplete="given-name">
+
+        <p class="resa-label">Comment veux-tu être prévenu ?</p>
+        <div class="puces">
+          <label class="puce"><input type="radio" name="moyen" value="email" checked> Par email</label>
+          <label class="puce"><input type="radio" name="moyen" value="telephone"> Par téléphone</label>
+        </div>
+
+        <label class="resa-label" for="resa-contact">Ton email</label>
+        <input id="resa-contact" class="resa-champ" type="email" required maxlength="120" placeholder="ton@email.fr" autocomplete="email">
+
+        <label class="resa-accord">
+          <input type="checkbox" required>
+          <span>J'accepte les <a href="cgv.html" target="_blank">CGV</a> et que mes coordonnées servent uniquement à répondre à ma demande (<a href="confidentialite.html" target="_blank">confidentialité</a>).</span>
+        </label>
+
+        <div class="resa-actions">
+          <button type="button" class="btn btn-ghost resa-retour">Retour</button>
+          <button type="submit" class="btn resa-envoyer">Envoyer ma demande</button>
+        </div>
+      </form>
+    </div>
+
+    <div class="resa-etape resa-fin" data-etape="3" hidden>
+      <div class="resa-coche">✓</div>
+      <h2 class="resa-titre">Demande envoyée</h2>
+      <p>Merci ! Je te réponds vite sur <strong class="resa-confirme-contact"></strong> pour confirmer ou non ta séance.</p>
+      <button type="button" class="btn" data-fermer>Fermer</button>
+    </div>
+  </dialog>
+
   <script src="config.js"></script>
   <script src="site.js"></script>
+  <script src="reservation.js"></script>
 </body>
 </html>
