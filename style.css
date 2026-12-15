@@ -264,14 +264,16 @@ h2, .page-title {
 .card .note { font-size: 13px; margin-top: 10px; font-style: italic; }
 
 /* Tarif */
+.prices { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 460px)); gap: 24px; margin-top: 32px; }
 .price-card {
-  max-width: 460px;
+  display: flex;
+  flex-direction: column;
   background: var(--bg);
   border: 2px solid var(--accent);
   border-radius: 20px;
   padding: 36px;
-  margin-top: 32px;
 }
+.price-card ul { flex: 1; }
 .price-name { color: var(--muted); text-transform: uppercase; letter-spacing: 1px; font-size: 14px; }
 .price { font-size: 20px; margin: 6px 0 24px; }
 .price strong { font-family: "Anton", sans-serif; font-weight: 400; font-size: 64px; color: var(--accent); }
