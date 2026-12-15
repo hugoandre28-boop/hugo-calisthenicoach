@@ -5,16 +5,16 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Politique de confidentialité | Hugo, coach en calisthénie</title>
   <link rel="stylesheet" href="style.css">
+  <script>if (sessionStorage.getItem("chemin")) document.documentElement.classList.add("en-route");</script>
 </head>
 <body>
 
   <header class="nav">
     <a href="index.html" class="logo">HUGO<span>.</span>COACH</a>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="videos.html">Vidéos</a>
-      <a href="index.html#tarif">Tarif</a>
-      <a href="index.html#contact">Contact</a>
+    <nav class="nav-chemin" aria-label="Étapes du site">
+      <a href="index.html" class="etape" data-num="1"><span>01</span>Le coaching</a>
+      <span class="ligne" aria-hidden="true"></span>
+      <a href="videos.html" class="etape" data-num="2"><span>02</span>S'informer sur le coach</a>
     </nav>
     <a href="index.html#tarif" class="btn btn-small">Je me lance</a>
   </header>
@@ -55,6 +55,7 @@
   <footer class="footer">
     <p>© 2026 Hugo, coach en calisthénie</p>
     <nav>
+      <a href="index.html#contact">Contact</a>
       <a href="mentions-legales.html">Mentions légales</a>
       <a href="cgv.html">CGV</a>
       <a href="confidentialite.html">Confidentialité</a>

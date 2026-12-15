@@ -3,27 +3,27 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Vidéos | Hugo, coach en calisthénie</title>
-  <meta name="description" content="Les derniers niveaux de Hugo, coach en calisthénie, en vidéo.">
+  <title>S'informer sur le coach | Hugo, coach en calisthénie</title>
+  <meta name="description" content="S'informer sur Hugo, coach en calisthénie : ses entraînements et ses niveaux en vidéo.">
   <link rel="stylesheet" href="style.css">
+  <script>if (sessionStorage.getItem("chemin")) document.documentElement.classList.add("en-route");</script>
 </head>
 <body>
 
   <header class="nav">
     <a href="index.html" class="logo">HUGO<span>.</span>COACH</a>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="videos.html">Vidéos</a>
-      <a href="index.html#tarif">Tarif</a>
-      <a href="index.html#contact">Contact</a>
+    <nav class="nav-chemin" aria-label="Étapes du site">
+      <a href="index.html" class="etape" data-num="1"><span>01</span>Le coaching</a>
+      <span class="ligne" aria-hidden="true"></span>
+      <a href="videos.html" class="etape" data-num="2"><span>02</span>S'informer sur le coach</a>
     </nav>
     <a href="index.html#tarif" class="btn btn-small">Je me lance</a>
   </header>
 
   <main class="section page-top">
-    <p class="eyebrow">Recent level</p>
-    <h1 class="page-title">Mes <em>performances</em></h1>
-    <p class="section-intro">Ce que tu peux atteindre avec du travail et un bon suivi.</p>
+    <p class="eyebrow">Étape 02</p>
+    <h1 class="page-title">S'informer sur <em>le coach</em></h1>
+    <p class="section-intro">Avant de te lancer, regarde ce que je fais. Voilà mes entraînements et mes niveaux en vidéo : ce que tu peux atteindre avec du travail et un bon suivi.</p>
 
     <div id="galerie" class="gallery"></div>
 
@@ -35,6 +35,7 @@
   <footer class="footer">
     <p>© 2026 Hugo, coach en calisthénie</p>
     <nav>
+      <a href="index.html#contact">Contact</a>
       <a href="mentions-legales.html">Mentions légales</a>
       <a href="cgv.html">CGV</a>
       <a href="confidentialite.html">Confidentialité</a>

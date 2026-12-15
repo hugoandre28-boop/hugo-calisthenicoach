@@ -6,16 +6,16 @@
   <title>Hugo, coach en calisthénie | Coaching à distance</title>
   <meta name="description" content="Hugo, coach en calisthénie. Coaching à distance du débutant au confirmé : programme sur mesure chaque semaine et retour vidéo sur chaque séance. 50 € par semaine.">
   <link rel="stylesheet" href="style.css">
+  <script>if (sessionStorage.getItem("chemin")) document.documentElement.classList.add("en-route");</script>
 </head>
 <body>
 
   <header class="nav">
     <a href="index.html" class="logo">HUGO<span>.</span>COACH</a>
-    <nav>
-      <a href="index.html">Accueil</a>
-      <a href="videos.html">Vidéos</a>
-      <a href="index.html#tarif">Tarif</a>
-      <a href="index.html#contact">Contact</a>
+    <nav class="nav-chemin" aria-label="Étapes du site">
+      <a href="index.html" class="etape" data-num="1"><span>01</span>Le coaching</a>
+      <span class="ligne" aria-hidden="true"></span>
+      <a href="videos.html" class="etape" data-num="2"><span>02</span>S'informer sur le coach</a>
     </nav>
     <a href="index.html#tarif" class="btn btn-small">Je me lance</a>
   </header>
@@ -37,13 +37,12 @@
         </ul>
         <div class="actions">
           <a href="#tarif" class="btn">Commencer mon coaching</a>
-          <a href="videos.html" class="btn btn-ghost">Voir mes vidéos</a>
+          <a href="videos.html" class="btn btn-ghost">S'informer sur le coach</a>
         </div>
       </div>
 
       <div class="hero-video">
         <video id="hero-video" autoplay muted playsinline preload="auto"></video>
-        <span class="video-tag">Recent level</span>
       </div>
     </section>
 
@@ -139,6 +138,7 @@
   <footer class="footer">
     <p>© 2026 Hugo, coach en calisthénie</p>
     <nav>
+      <a href="index.html#contact">Contact</a>
       <a href="mentions-legales.html">Mentions légales</a>
       <a href="cgv.html">CGV</a>
       <a href="confidentialite.html">Confidentialité</a>
@@ -151,7 +151,7 @@
   <script src="videos/liste.js"></script>
   <script src="site.js"></script>
   <script>
-    // Vidéos "Recent level" en boucle en haut de l'accueil
+    // Vidéos du coach en boucle en haut de l'accueil
     const hero = document.getElementById("hero-video");
     let i = 0;
     function jouer() {
