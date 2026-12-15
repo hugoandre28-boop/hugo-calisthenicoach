@@ -15,3 +15,7 @@ const STRIPE_PORTAL = "";
 // La clé "publishable" est faite pour être publique : elle ne permet que d'ajouter une demande.
 const SUPABASE_URL = "https://fxmjorvklslvudvvfubl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Q7ovIGgcGnpWdBrbhhUifw_fAriFU6n";
+
+// Adresse qui reçoit un email à chaque nouvelle demande de séance (service gratuit FormSubmit).
+// Au premier envoi, FormSubmit envoie un email d'activation à cette adresse : il faut cliquer dessus.
+const EMAIL_ALERTE = "hugoandre28@yahoo.com";
