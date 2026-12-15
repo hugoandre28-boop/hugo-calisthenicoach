@@ -16,6 +16,3 @@ const STRIPE_PORTAL = "";
 const SUPABASE_URL = "https://fxmjorvklslvudvvfubl.supabase.co";
 const SUPABASE_KEY = "sb_publishable_Q7ovIGgcGnpWdBrbhhUifw_fAriFU6n";
 
-// Adresse qui reçoit un email à chaque nouvelle demande de séance (service gratuit FormSubmit).
-// Au premier envoi, FormSubmit envoie un email d'activation à cette adresse : il faut cliquer dessus.
-const EMAIL_ALERTE = "hugoandre28@yahoo.com";

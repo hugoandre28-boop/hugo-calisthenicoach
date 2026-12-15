@@ -115,21 +115,6 @@ $("#resa-form").addEventListener("submit", async (e) => {
         body: JSON.stringify(demande),
       });
       if (!rep.ok) throw new Error(await rep.text());
-      // Alerte par email pour Hugo (si l'alerte échoue, la demande reste enregistrée)
-      if (EMAIL_ALERTE) {
-        fetch("https://formsubmit.co/ajax/" + EMAIL_ALERTE, {
-          method: "POST",
-          headers: { "Content-Type": "application/json", Accept: "application/json" },
-          body: JSON.stringify({
-            _subject: "Nouvelle demande de séance : " + demande.prenom,
-            _template: "table",
-            Prénom: demande.prenom,
-            Séance: $(".resa-recap").textContent,
-            "Le prévenir par": demande.moyen_contact === "email" ? "email" : "téléphone",
-            Contact: demande.contact,
-          }),
-        }).catch(() => {});
-      }
     } else {
       // Pas encore de base de données : la demande part par email
       const texte = `Demande de séance en présentiel\n\nPrénom : ${demande.prenom}\nDate : ${$(".resa-recap").textContent}\n` +
