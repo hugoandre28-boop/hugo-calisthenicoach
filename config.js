@@ -3,7 +3,8 @@
 // Lien de paiement Stripe (Payment Link) de l'abonnement à 50 € / semaine.
 // Exemple : "https://buy.stripe.com/xxxxxxxx". Laisser vide tant qu'il n'existe pas :
 // les boutons "Je me lance" mènent alors vers la section Contact.
-const STRIPE_LINK = "";
+// ATTENTION : lien de TEST (aucun vrai paiement). À remplacer par le lien réel avant d'encaisser.
+const STRIPE_LINK = "https://buy.stripe.com/test_5kQ28rafBfP44s3gDz6EU00";
 
 // Lien du portail client Stripe, pour que l'élève résilie seul son abonnement.
 // Exemple : "https://billing.stripe.com/p/login/xxxxxxxx". Laisser vide sinon.
