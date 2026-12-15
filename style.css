@@ -171,9 +171,8 @@ html.en-route main { animation: avance 0.9s 0.75s var(--ease) both; }
 .hero {
   min-height: calc(100vh - 70px);
   display: grid;
-  grid-template-columns: 1fr auto;
+  grid-template-columns: 1fr;
   align-items: center;
-  gap: 60px;
   padding: 50px 6vw;
 }
 .title { margin-bottom: 20px; line-height: 1; }
