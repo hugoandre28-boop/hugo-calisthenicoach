@@ -20,6 +20,7 @@
 
   <!-- ACCUEIL -->
   <section id="accueil" class="hero">
+    <div class="hero-text">
     <p class="eyebrow">Coaching calisthenics · du débutant au confirmé</p>
     <h1>L'art suprême de la <em>maîtrise du corps</em>.</h1>
     <p class="lead">Ton poids de corps est ta seule machine. Je t'apprends à la dompter, une semaine après l'autre, avec un programme fait pour toi et un retour sur chacune de tes séances.</p>
@@ -27,7 +28,25 @@
       <a href="#contact" class="btn">Commencer mon coaching</a>
       <a href="#methode" class="btn btn-ghost">Comment ça marche</a>
     </div>
+    </div>
+
+    <div class="hero-video">
+      <video id="levels" src="videos/level-1.mp4" poster="videos/level-1.jpg" autoplay muted playsinline preload="auto"></video>
+      <span class="video-tag">Recent level</span>
+    </div>
   </section>
+
+  <script>
+    // Enchaîne les vidéos "Recent level" en boucle
+    const clips = ["videos/level-1.mp4", "videos/level-2.mp4"];
+    const video = document.getElementById("levels");
+    let current = 0;
+    video.addEventListener("ended", () => {
+      current = (current + 1) % clips.length;
+      video.src = clips[current];
+      video.play();
+    });
+  </script>
 
   <!-- A PROPOS -->
   <section id="apropos" class="section section-alt">
