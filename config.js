@@ -13,5 +13,5 @@ const STRIPE_PORTAL = "";
 // Base de données Supabase qui reçoit les demandes de réservation.
 // Laisser vide tant qu'elle n'existe pas : la demande part alors par email.
 // La clé "publishable" est faite pour être publique : elle ne permet que d'ajouter une demande.
-const SUPABASE_URL = "";
-const SUPABASE_KEY = "";
+const SUPABASE_URL = "https://fxmjorvklslvudvvfubl.supabase.co";
+const SUPABASE_KEY = "sb_publishable_Q7ovIGgcGnpWdBrbhhUifw_fAriFU6n";
