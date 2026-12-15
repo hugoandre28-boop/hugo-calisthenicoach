@@ -341,3 +341,205 @@ h2, .page-title {
   .steps { grid-template-columns: 1fr; }
   .section { padding: 70px 6vw; }
 }
+
+/* ================= Effets visuels ================= */
+
+/* Grain léger sur tout le site, pour un rendu « film » */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+  pointer-events: none;
+  opacity: 0.06;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Fond animé de l'accueil */
+.hero { position: relative; overflow: hidden; isolation: isolate; }
+.hero-text { position: relative; z-index: 1; }
+.hero-bg { position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: flotte 14s ease-in-out infinite alternate;
+}
+.orb-1 { width: 520px; height: 520px; background: #e8b931; top: -160px; right: -80px; }
+.orb-2 { width: 420px; height: 420px; background: #b86b0f; bottom: -180px; left: 25%; opacity: 0.22; animation-duration: 18s; animation-direction: alternate-reverse; }
+@keyframes flotte {
+  from { transform: translate(0, 0) scale(1); }
+  to { transform: translate(-120px, 80px) scale(1.15); }
+}
+.hero-grid {
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+  background-size: 64px 64px;
+  -webkit-mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
+  mask-image: radial-gradient(ellipse at 70% 40%, #000 10%, transparent 70%);
+}
+.hero-ghost {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-family: "Anton", sans-serif;
+  font-size: 22vw;
+  line-height: 1;
+  white-space: nowrap;
+  color: transparent;
+  -webkit-text-stroke: 1px rgba(255, 255, 255, 0.06);
+}
+
+/* Lettres de HUGO : apparition puis reflet qui passe */
+.title-big { background: none; color: var(--text); }
+.lettre {
+  display: inline-block;
+  background: linear-gradient(110deg, #9a9a9a 0%, #ffffff 35%, #fff6d6 45%, #ffffff 55%, #8a8a8a 100%);
+  background-size: 250% 100%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: reflet 6s calc(var(--i) * 0.12s + 1.2s) ease-in-out infinite;
+}
+html.hero-pret .lettre {
+  animation:
+    lettre-monte 0.9s calc(var(--i) * 0.08s) var(--ease) both,
+    reflet 6s calc(var(--i) * 0.12s + 1.2s) ease-in-out infinite;
+}
+@keyframes lettre-monte {
+  from { opacity: 0; transform: translateY(60%) rotate(4deg); filter: blur(12px); }
+  to { opacity: 1; transform: none; filter: none; }
+}
+@keyframes reflet {
+  0%, 60% { background-position: 100% 0; }
+  100% { background-position: -50% 0; }
+}
+html.hero-pret .title-script,
+html.hero-pret .tagline,
+html.hero-pret .pills,
+html.hero-pret .actions { animation: monte 0.9s var(--ease) both; }
+html.hero-pret .title-script { animation-delay: 0.35s; }
+html.hero-pret .tagline { animation-delay: 0.5s; }
+html.hero-pret .pills { animation-delay: 0.65s; }
+html.hero-pret .actions { animation-delay: 0.8s; }
+@keyframes monte { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+
+/* Indication de défilement */
+.scroll-hint {
+  position: absolute;
+  bottom: 28px;
+  left: 50%;
+  width: 26px;
+  height: 42px;
+  margin-left: -13px;
+  border: 2px solid rgba(255, 255, 255, 0.25);
+  border-radius: 14px;
+}
+.scroll-hint span {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  width: 4px;
+  height: 8px;
+  margin-left: -2px;
+  border-radius: 2px;
+  background: var(--accent);
+  animation: molette 1.8s ease-in-out infinite;
+}
+@keyframes molette { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(14px); } }
+
+/* Bandeau défilant des figures */
+.marquee {
+  overflow: hidden;
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  background: var(--accent);
+  color: #111;
+  transform: rotate(-1.5deg) scale(1.03);
+  margin: 10px 0 -10px;
+  position: relative;
+  z-index: 2;
+}
+.marquee-track {
+  display: flex;
+  gap: 28px;
+  width: max-content;
+  padding: 16px 0;
+  animation: defile 28s linear infinite;
+}
+.marquee span { font-family: "Anton", sans-serif; text-transform: uppercase; font-size: 28px; letter-spacing: 1px; }
+.marquee i { font-style: normal; font-size: 20px; align-self: center; }
+@keyframes defile { to { transform: translateX(-50%); } }
+
+/* Cartes : lumière qui suit la souris et légère élévation */
+.card, .price-card { position: relative; overflow: hidden; transition: transform 0.35s var(--ease), border-color 0.35s; }
+.card::before, .price-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s;
+  background: radial-gradient(320px circle at var(--x, 50%) var(--y, 50%), rgba(232, 185, 49, 0.16), transparent 60%);
+}
+.card:hover::before, .price-card:hover::before { opacity: 1; }
+.card:hover { transform: translateY(-6px); border-color: rgba(232, 185, 49, 0.45); }
+.card > *, .price-card > * { position: relative; }
+.num {
+  font-size: 54px;
+  line-height: 1;
+  color: transparent;
+  -webkit-text-stroke: 1.5px var(--accent);
+}
+
+/* Boutons : reflet qui traverse au survol */
+.btn { position: relative; overflow: hidden; }
+.btn::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -60%;
+  width: 40%;
+  height: 100%;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.45), transparent);
+  transform: skewX(-20deg);
+  transition: left 0.6s var(--ease);
+}
+.btn:hover::after { left: 120%; }
+.btn:not(.btn-ghost):not(.etape-finale) { box-shadow: 0 10px 30px -10px rgba(232, 185, 49, 0.6); }
+
+/* Titres de section : trait doré qui se dessine */
+h2.reveal::after, .reveal > h2::after {
+  content: "";
+  display: block;
+  width: 64px;
+  height: 3px;
+  margin-top: 12px;
+  background: var(--accent);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.9s 0.3s var(--ease);
+}
+h2.reveal.visible::after, .reveal.visible > h2::after { transform: scaleX(1); }
+
+/* Vidéos : zoom doux au survol */
+.gallery-item { transition: transform 0.4s var(--ease), border-color 0.4s; }
+.gallery-item:hover { transform: scale(1.02); border-color: var(--accent); }
+
+@media (max-width: 860px) {
+  .orb-1 { width: 300px; height: 300px; }
+  .orb-2 { width: 260px; height: 260px; }
+  .marquee span { font-size: 22px; }
+  .scroll-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .orb, .lettre, .marquee-track, .scroll-hint span,
+  html.hero-pret .lettre, html.hero-pret .title-script, html.hero-pret .tagline,
+  html.hero-pret .pills, html.hero-pret .actions { animation: none; }
+}

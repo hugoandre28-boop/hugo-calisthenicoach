@@ -101,3 +101,30 @@ addEventListener("pageshow", (e) => {
 
 // Fin de l'arrivée : le contenu de la page redevient normal
 setTimeout(() => document.documentElement.classList.remove("en-route"), arrivee && !calme ? 1700 : 0);
+
+// ---------- Effets visuels ----------
+
+// Titre de l'accueil : les lettres de HUGO montent une par une
+const grand = document.querySelector(".title-big");
+if (grand) {
+  grand.innerHTML = [...grand.textContent.trim()]
+    .map((c, i) => `<span class="lettre" style="--i:${i}">${c}</span>`).join("");
+  document.documentElement.classList.add("hero-pret");
+}
+
+// Lumière dorée qui suit la souris sur les cartes
+document.querySelectorAll(".card, .price-card").forEach((carte) => {
+  carte.addEventListener("pointermove", (e) => {
+    const r = carte.getBoundingClientRect();
+    carte.style.setProperty("--x", e.clientX - r.left + "px");
+    carte.style.setProperty("--y", e.clientY - r.top + "px");
+  });
+});
+
+// Le mot géant derrière le titre glisse doucement au défilement
+const fantome = document.querySelector(".hero-ghost");
+if (fantome && !calme) {
+  addEventListener("scroll", () => {
+    fantome.style.transform = `translate(-50%, calc(-50% + ${scrollY * 0.35}px))`;
+  }, { passive: true });
+}
