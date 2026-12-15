@@ -135,17 +135,22 @@ html.en-route main { animation: avance 0.9s 0.75s var(--ease) both; }
   border: 1px solid var(--border); font-size: 12px; font-weight: 700;
   transition: all 0.3s;
 }
+.etape em { font-style: normal; }
 .etape:hover { color: var(--text); }
-.ligne { position: relative; width: 70px; height: 2px; background: var(--border); overflow: hidden; }
+.ligne { position: relative; width: 70px; height: 2px; background: var(--border); overflow: hidden; border-radius: 2px; }
 .ligne::after {
   content: ""; position: absolute; inset: 0; background: var(--accent);
-  transform: scaleX(0.35); transform-origin: left; transition: transform 0.8s var(--ease);
+  box-shadow: 0 0 8px var(--accent);
+  transform: scaleX(var(--l, 0)); transform-origin: left; transition: transform 0.15s linear;
 }
-.nav-chemin[data-etape="2"] .ligne::after { transform: scaleX(1); }
+.nav-chemin .ligne:nth-of-type(1)::after { --l: var(--l1); }
+.nav-chemin .ligne:nth-of-type(2)::after { --l: var(--l2); }
 .nav-chemin[data-etape="1"] .etape[data-num="1"],
 .nav-chemin[data-etape="2"] .etape { color: var(--text); }
 .nav-chemin[data-etape="1"] .etape[data-num="1"] span,
 .nav-chemin[data-etape="2"] .etape span { background: var(--accent); border-color: var(--accent); color: #111; }
+.etape-finale { margin-left: 2px; }
+.nav-chemin:not(.au-bout) .etape-finale { background: transparent; color: var(--accent); border: 1px solid var(--accent); }
 
 /* Boutons */
 .btn {
@@ -321,10 +326,14 @@ h2, .page-title {
 /* Mobile */
 @media (max-width: 860px) {
   .nav { flex-wrap: wrap; padding: 10px 5vw; gap: 10px; }
-  .nav-chemin { order: 3; width: 100%; justify-content: center; gap: 10px; }
-  .etape { font-size: 13px; gap: 6px; }
-  .etape span { width: 24px; height: 24px; font-size: 11px; }
-  .ligne { width: 34px; }
+  .nav-chemin { order: 3; width: 100%; gap: 8px; }
+  .etape { font-size: 13px; gap: 6px; white-space: nowrap; }
+  .etape span { width: 24px; height: 24px; font-size: 11px; flex: none; }
+  .etape em { display: none; }
+  .nav-chemin[data-etape="1"] .etape[data-num="1"] em,
+  .nav-chemin[data-etape="2"] .etape[data-num="2"] em { display: inline; }
+  .ligne { flex: 1; width: auto; min-width: 14px; }
+  .etape-finale { padding: 7px 12px; font-size: 13px; }
   .logo { font-size: 18px; }
   .hero { grid-template-columns: 1fr; gap: 40px; min-height: auto; padding-top: 30px; }
   .hero-video { width: 100%; max-width: 340px; margin: 0 auto; }

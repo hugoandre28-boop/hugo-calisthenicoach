@@ -51,6 +51,7 @@ function remplirLabel(etape) {
 }
 
 // Départ : on clique vers une autre étape
+// (« Je me lance » est l'étape 03 : elle mène au tarif, sur l'accueil)
 document.addEventListener("click", (e) => {
   const lien = e.target.closest("a[href]");
   if (!lien || calme || e.metaKey || e.ctrlKey || lien.target === "_blank") return;
@@ -58,11 +59,12 @@ document.addEventListener("click", (e) => {
   if (cible === ici || !ETAPES[cible] || !ETAPES[ici]) return;
 
   e.preventDefault();
-  const retour = ETAPES[cible].num < ETAPES[ici].num;
-  remplirLabel(ETAPES[cible]);
+  const etape = lien.hasAttribute("data-final") ? { num: 3, nom: "Je me lance" } : ETAPES[cible];
+  const retour = etape.num < ETAPES[ici].num;
+  remplirLabel(etape);
   voile.classList.toggle("retour", retour);
   voile.classList.add("depart");
-  sessionStorage.setItem("chemin", JSON.stringify({ cible, retour }));
+  sessionStorage.setItem("chemin", JSON.stringify({ cible, retour, etape }));
   setTimeout(() => { location.href = lien.href; }, 750);
 });
 
@@ -70,11 +72,27 @@ document.addEventListener("click", (e) => {
 const arrivee = JSON.parse(sessionStorage.getItem("chemin") || "null");
 sessionStorage.removeItem("chemin");
 if (arrivee && arrivee.cible === ici && !calme) {
-  remplirLabel(ETAPES[ici]);
+  remplirLabel(arrivee.etape);
   voile.classList.toggle("retour", arrivee.retour);
   voile.classList.add("arrivee");
   setTimeout(() => voile.classList.remove("arrivee"), 1300);
 }
+
+// La ligne dorée du menu avance avec le visiteur :
+// sur l'accueil elle se remplit vers l'étape 02 au fil du défilement,
+// sur la page 02 elle est pleine et la suivante avance vers « Je me lance ».
+const menu = document.querySelector(".nav-chemin");
+function avancer() {
+  const max = document.documentElement.scrollHeight - innerHeight;
+  const p = max > 0 ? Math.min(1, scrollY / max) : 1;
+  const num = ETAPES[ici]?.num || 0;
+  menu?.style.setProperty("--l1", num === 1 ? p : num === 2 ? 1 : 0);
+  menu?.style.setProperty("--l2", num === 2 ? p : 0);
+  menu?.classList.toggle("au-bout", num === 2 && p > 0.97);
+}
+addEventListener("scroll", avancer, { passive: true });
+addEventListener("resize", avancer);
+avancer();
 
 // Retour arrière du navigateur : on enlève le voile s'il est resté
 addEventListener("pageshow", (e) => {
